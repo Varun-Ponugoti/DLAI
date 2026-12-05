@@ -100,3 +100,79 @@ def generate(
         latents = scheduler.step(noise_pred, t, latents).prev_sample
 
     return decode_latents(latents, vae)[0]
+
+
+# ---------------------------------------------------------------------------
+# Milestone 3: batched generation and embedding variants
+# ---------------------------------------------------------------------------
+from types import SimpleNamespace
+
+
+def load_model(model_id: str, device: str, dtype) -> SimpleNamespace:
+    """All five components of one Stable Diffusion checkpoint, ready for generate_batch()."""
+    tokenizer, text_encoder = load_text_encoder(model_id, device, dtype)
+    unet, vae, scheduler = load_diffusion_components(model_id, device, dtype)
+    return SimpleNamespace(model_id=model_id, tokenizer=tokenizer, text_encoder=text_encoder,
+                           unet=unet, vae=vae, scheduler=scheduler)
+
+
+@torch.no_grad()
+def encode_prompt_layer(prompts, tokenizer, text_encoder, clip_skip: int = 0):
+    """Token embeddings from a chosen text-encoder layer.
+
+    clip_skip = 0 is the final layer (what encode_prompt() returns, the SD default).
+    clip_skip = 1 is the penultimate layer, passed through the final LayerNorm, which
+    is how Diffusers implements "CLIP skip".
+    """
+    ids = tokenize(prompts, tokenizer).input_ids.to(text_encoder.device)
+    if clip_skip == 0:
+        return text_encoder(ids).last_hidden_state
+    hidden = text_encoder(ids, output_hidden_states=True).hidden_states[-(clip_skip + 1)]
+    return text_encoder.text_model.final_layer_norm(hidden)
+
+
+@torch.no_grad()
+def generate_batch(
+    prompts,
+    model: SimpleNamespace,
+    *,
+    seeds,
+    negative_prompt="",
+    guidance_scale=7.5,
+    num_steps=30,
+    height=512,
+    width=512,
+    clip_skip=0,
+    scheduler=None,
+):
+    """Same loop as generate(), for a batch of prompts with one seed per image.
+
+    Each image draws its initial latent from its own generator, so an image depends
+    only on (prompt, seed, settings), not on the batch it was in. With one prompt and
+    clip_skip=0 this reproduces generate() exactly.
+    """
+    from .utils import make_generator
+
+    unet, vae = model.unet, model.vae
+    scheduler = scheduler or model.scheduler
+    device, dtype = unet.device, unet.dtype
+    n = len(prompts)
+
+    cond = encode_prompt_layer(list(prompts), model.tokenizer, model.text_encoder, clip_skip)
+    uncond = encode_prompt_layer([negative_prompt] * n, model.tokenizer, model.text_encoder, clip_skip)
+    text_emb = torch.cat([uncond, cond])
+
+    scheduler.set_timesteps(num_steps, device=device)
+    generators = [make_generator(int(s), str(device).split(":")[0]) for s in seeds]
+    shape = (n, unet.config.in_channels, height // 8, width // 8)
+    latents = randn_tensor(shape, generator=generators, device=device, dtype=dtype)
+    latents = latents * scheduler.init_noise_sigma
+
+    for t in scheduler.timesteps:
+        latent_in = scheduler.scale_model_input(torch.cat([latents] * 2), t)
+        noise_pred = unet(latent_in, t, encoder_hidden_states=text_emb).sample
+        noise_uncond, noise_cond = noise_pred.chunk(2)
+        noise_pred = noise_uncond + guidance_scale * (noise_cond - noise_uncond)
+        latents = scheduler.step(noise_pred, t, latents).prev_sample
+
+    return decode_latents(latents, vae)

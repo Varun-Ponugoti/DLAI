@@ -1,0 +1,105 @@
+model,tag,category,seed,CLIPScore,objects,count,relation,color,all_pass,image
+sd15,p1_simple_object,single object,42,32.22605514526367,1.0,,,1.0,1.0,prompts/sd15/p1_simple_object_cfg7.5_seed42.png
+sd15,p1_simple_object,single object,43,30.89218521118164,1.0,,,1.0,1.0,prompts/sd15/p1_simple_object_cfg7.5_seed43.png
+sd15,p1_simple_object,single object,44,32.444091796875,1.0,,,1.0,1.0,prompts/sd15/p1_simple_object_cfg7.5_seed44.png
+sd15,p1_simple_object,single object,45,30.0054988861084,1.0,,,1.0,1.0,prompts/sd15/p1_simple_object_cfg7.5_seed45.png
+sd15,p2_multi_object,multiple objects,42,35.6995964050293,0.0,,,,0.0,prompts/sd15/p2_multi_object_cfg7.5_seed42.png
+sd15,p2_multi_object,multiple objects,43,22.706790924072266,0.0,,,,0.0,prompts/sd15/p2_multi_object_cfg7.5_seed43.png
+sd15,p2_multi_object,multiple objects,44,34.07766342163086,1.0,,,,1.0,prompts/sd15/p2_multi_object_cfg7.5_seed44.png
+sd15,p2_multi_object,multiple objects,45,33.55521774291992,1.0,,,,1.0,prompts/sd15/p2_multi_object_cfg7.5_seed45.png
+sd15,p3_spatial,spatial,42,32.94572067260742,1.0,,0.0,0.0,0.0,prompts/sd15/p3_spatial_cfg7.5_seed42.png
+sd15,p3_spatial,spatial,43,36.6959228515625,0.0,,0.0,0.0,0.0,prompts/sd15/p3_spatial_cfg7.5_seed43.png
+sd15,p3_spatial,spatial,44,37.02178192138672,0.0,,0.0,0.0,0.0,prompts/sd15/p3_spatial_cfg7.5_seed44.png
+sd15,p3_spatial,spatial,45,35.04051971435547,0.0,,0.0,0.0,0.0,prompts/sd15/p3_spatial_cfg7.5_seed45.png
+sd15,p4_stylistic,style,42,32.82863235473633,1.0,,,,1.0,prompts/sd15/p4_stylistic_cfg7.5_seed42.png
+sd15,p4_stylistic,style,43,31.840600967407227,0.0,,,,0.0,prompts/sd15/p4_stylistic_cfg7.5_seed43.png
+sd15,p4_stylistic,style,44,34.259090423583984,1.0,,,,1.0,prompts/sd15/p4_stylistic_cfg7.5_seed44.png
+sd15,p4_stylistic,style,45,34.507720947265625,0.0,,,,0.0,prompts/sd15/p4_stylistic_cfg7.5_seed45.png
+sd15,p5_abstract,abstract,42,29.050010681152344,,,,,,prompts/sd15/p5_abstract_cfg7.5_seed42.png
+sd15,p5_abstract,abstract,43,30.112510681152344,,,,,,prompts/sd15/p5_abstract_cfg7.5_seed43.png
+sd15,p5_abstract,abstract,44,29.873794555664062,,,,,,prompts/sd15/p5_abstract_cfg7.5_seed44.png
+sd15,p5_abstract,abstract,45,31.256898880004883,,,,,,prompts/sd15/p5_abstract_cfg7.5_seed45.png
+sd15,c1_two_animals,multiple objects,42,34.40028762817383,1.0,,,,1.0,prompts/sd15/c1_two_animals_cfg7.5_seed42.png
+sd15,c1_two_animals,multiple objects,43,35.764892578125,1.0,,,,1.0,prompts/sd15/c1_two_animals_cfg7.5_seed43.png
+sd15,c1_two_animals,multiple objects,44,27.594104766845703,0.0,,,,0.0,prompts/sd15/c1_two_animals_cfg7.5_seed44.png
+sd15,c1_two_animals,multiple objects,45,31.682279586791992,0.0,,,,0.0,prompts/sd15/c1_two_animals_cfg7.5_seed45.png
+sd15,c2_three_objects,multiple objects,42,29.051733016967773,0.0,,,,0.0,prompts/sd15/c2_three_objects_cfg7.5_seed42.png
+sd15,c2_three_objects,multiple objects,43,31.238088607788086,0.0,,,,0.0,prompts/sd15/c2_three_objects_cfg7.5_seed43.png
+sd15,c2_three_objects,multiple objects,44,29.80686378479004,0.0,,,,0.0,prompts/sd15/c2_three_objects_cfg7.5_seed44.png
+sd15,c2_three_objects,multiple objects,45,29.258394241333008,0.0,,,,0.0,prompts/sd15/c2_three_objects_cfg7.5_seed45.png
+sd15,c3_count_two,counting,42,30.90032958984375,1.0,1.0,,,1.0,prompts/sd15/c3_count_two_cfg7.5_seed42.png
+sd15,c3_count_two,counting,43,30.891483306884766,1.0,1.0,,,1.0,prompts/sd15/c3_count_two_cfg7.5_seed43.png
+sd15,c3_count_two,counting,44,29.567140579223633,1.0,1.0,,,1.0,prompts/sd15/c3_count_two_cfg7.5_seed44.png
+sd15,c3_count_two,counting,45,29.381128311157227,1.0,1.0,,,1.0,prompts/sd15/c3_count_two_cfg7.5_seed45.png
+sd15,c4_count_three,counting,42,32.37982940673828,1.0,0.0,,,0.0,prompts/sd15/c4_count_three_cfg7.5_seed42.png
+sd15,c4_count_three,counting,43,34.709686279296875,1.0,1.0,,,1.0,prompts/sd15/c4_count_three_cfg7.5_seed43.png
+sd15,c4_count_three,counting,44,34.29132080078125,1.0,0.0,,,0.0,prompts/sd15/c4_count_three_cfg7.5_seed44.png
+sd15,c4_count_three,counting,45,34.73025131225586,1.0,0.0,,,0.0,prompts/sd15/c4_count_three_cfg7.5_seed45.png
+sd15,c5_color_binding,attribute binding,42,29.152402877807617,0.0,,,0.0,0.0,prompts/sd15/c5_color_binding_cfg7.5_seed42.png
+sd15,c5_color_binding,attribute binding,43,30.553890228271484,0.0,,,0.0,0.0,prompts/sd15/c5_color_binding_cfg7.5_seed43.png
+sd15,c5_color_binding,attribute binding,44,28.960758209228516,0.0,,,0.0,0.0,prompts/sd15/c5_color_binding_cfg7.5_seed44.png
+sd15,c5_color_binding,attribute binding,45,28.21657943725586,0.0,,,0.0,0.0,prompts/sd15/c5_color_binding_cfg7.5_seed45.png
+sd15,c6_color_binding,attribute binding,42,29.361783981323242,0.0,,,0.0,0.0,prompts/sd15/c6_color_binding_cfg7.5_seed42.png
+sd15,c6_color_binding,attribute binding,43,32.83325958251953,0.0,,,0.0,0.0,prompts/sd15/c6_color_binding_cfg7.5_seed43.png
+sd15,c6_color_binding,attribute binding,44,30.935039520263672,1.0,,,0.0,0.0,prompts/sd15/c6_color_binding_cfg7.5_seed44.png
+sd15,c6_color_binding,attribute binding,45,29.272293090820312,0.0,,,0.0,0.0,prompts/sd15/c6_color_binding_cfg7.5_seed45.png
+sd15,c7_left_of,spatial,42,33.28300857543945,1.0,,0.0,,0.0,prompts/sd15/c7_left_of_cfg7.5_seed42.png
+sd15,c7_left_of,spatial,43,31.91614532470703,1.0,,0.0,,0.0,prompts/sd15/c7_left_of_cfg7.5_seed43.png
+sd15,c7_left_of,spatial,44,31.127643585205078,1.0,,0.0,,0.0,prompts/sd15/c7_left_of_cfg7.5_seed44.png
+sd15,c7_left_of,spatial,45,29.64391326904297,1.0,,0.0,,0.0,prompts/sd15/c7_left_of_cfg7.5_seed45.png
+sd15,c8_above,spatial,42,28.787607192993164,1.0,,1.0,1.0,1.0,prompts/sd15/c8_above_cfg7.5_seed42.png
+sd15,c8_above,spatial,43,27.19278907775879,0.0,,0.0,1.0,0.0,prompts/sd15/c8_above_cfg7.5_seed43.png
+sd15,c8_above,spatial,44,31.4029483795166,0.0,,0.0,1.0,0.0,prompts/sd15/c8_above_cfg7.5_seed44.png
+sd15,c8_above,spatial,45,25.050941467285156,1.0,,1.0,1.0,1.0,prompts/sd15/c8_above_cfg7.5_seed45.png
+sd21,p1_simple_object,single object,42,31.26721954345703,1.0,,,1.0,1.0,prompts/sd21/p1_simple_object_cfg7.5_seed42.png
+sd21,p1_simple_object,single object,43,30.253982543945312,1.0,,,1.0,1.0,prompts/sd21/p1_simple_object_cfg7.5_seed43.png
+sd21,p1_simple_object,single object,44,32.52680206298828,1.0,,,1.0,1.0,prompts/sd21/p1_simple_object_cfg7.5_seed44.png
+sd21,p1_simple_object,single object,45,30.64688491821289,1.0,,,1.0,1.0,prompts/sd21/p1_simple_object_cfg7.5_seed45.png
+sd21,p2_multi_object,multiple objects,42,32.77102279663086,0.0,,,,0.0,prompts/sd21/p2_multi_object_cfg7.5_seed42.png
+sd21,p2_multi_object,multiple objects,43,33.40776443481445,0.0,,,,0.0,prompts/sd21/p2_multi_object_cfg7.5_seed43.png
+sd21,p2_multi_object,multiple objects,44,30.699411392211914,0.0,,,,0.0,prompts/sd21/p2_multi_object_cfg7.5_seed44.png
+sd21,p2_multi_object,multiple objects,45,32.89408874511719,1.0,,,,1.0,prompts/sd21/p2_multi_object_cfg7.5_seed45.png
+sd21,p3_spatial,spatial,42,29.521577835083008,0.0,,0.0,0.0,0.0,prompts/sd21/p3_spatial_cfg7.5_seed42.png
+sd21,p3_spatial,spatial,43,36.590431213378906,0.0,,0.0,0.0,0.0,prompts/sd21/p3_spatial_cfg7.5_seed43.png
+sd21,p3_spatial,spatial,44,28.887704849243164,0.0,,0.0,0.0,0.0,prompts/sd21/p3_spatial_cfg7.5_seed44.png
+sd21,p3_spatial,spatial,45,33.42326736450195,0.0,,0.0,0.0,0.0,prompts/sd21/p3_spatial_cfg7.5_seed45.png
+sd21,p4_stylistic,style,42,32.26940155029297,1.0,,,,1.0,prompts/sd21/p4_stylistic_cfg7.5_seed42.png
+sd21,p4_stylistic,style,43,34.4942626953125,1.0,,,,1.0,prompts/sd21/p4_stylistic_cfg7.5_seed43.png
+sd21,p4_stylistic,style,44,28.943098068237305,0.0,,,,0.0,prompts/sd21/p4_stylistic_cfg7.5_seed44.png
+sd21,p4_stylistic,style,45,29.193187713623047,1.0,,,,1.0,prompts/sd21/p4_stylistic_cfg7.5_seed45.png
+sd21,p5_abstract,abstract,42,29.463376998901367,,,,,,prompts/sd21/p5_abstract_cfg7.5_seed42.png
+sd21,p5_abstract,abstract,43,30.777963638305664,,,,,,prompts/sd21/p5_abstract_cfg7.5_seed43.png
+sd21,p5_abstract,abstract,44,30.734262466430664,,,,,,prompts/sd21/p5_abstract_cfg7.5_seed44.png
+sd21,p5_abstract,abstract,45,29.40070343017578,,,,,,prompts/sd21/p5_abstract_cfg7.5_seed45.png
+sd21,c1_two_animals,multiple objects,42,34.126197814941406,1.0,,,,1.0,prompts/sd21/c1_two_animals_cfg7.5_seed42.png
+sd21,c1_two_animals,multiple objects,43,36.347434997558594,1.0,,,,1.0,prompts/sd21/c1_two_animals_cfg7.5_seed43.png
+sd21,c1_two_animals,multiple objects,44,32.98179626464844,1.0,,,,1.0,prompts/sd21/c1_two_animals_cfg7.5_seed44.png
+sd21,c1_two_animals,multiple objects,45,32.61684036254883,1.0,,,,1.0,prompts/sd21/c1_two_animals_cfg7.5_seed45.png
+sd21,c2_three_objects,multiple objects,42,28.685897827148438,1.0,,,,1.0,prompts/sd21/c2_three_objects_cfg7.5_seed42.png
+sd21,c2_three_objects,multiple objects,43,30.823123931884766,0.0,,,,0.0,prompts/sd21/c2_three_objects_cfg7.5_seed43.png
+sd21,c2_three_objects,multiple objects,44,28.028696060180664,0.0,,,,0.0,prompts/sd21/c2_three_objects_cfg7.5_seed44.png
+sd21,c2_three_objects,multiple objects,45,27.604249954223633,0.0,,,,0.0,prompts/sd21/c2_three_objects_cfg7.5_seed45.png
+sd21,c3_count_two,counting,42,32.51078796386719,1.0,1.0,,,1.0,prompts/sd21/c3_count_two_cfg7.5_seed42.png
+sd21,c3_count_two,counting,43,30.289125442504883,1.0,0.0,,,0.0,prompts/sd21/c3_count_two_cfg7.5_seed43.png
+sd21,c3_count_two,counting,44,31.400718688964844,1.0,1.0,,,1.0,prompts/sd21/c3_count_two_cfg7.5_seed44.png
+sd21,c3_count_two,counting,45,30.73630714416504,1.0,1.0,,,1.0,prompts/sd21/c3_count_two_cfg7.5_seed45.png
+sd21,c4_count_three,counting,42,37.948001861572266,1.0,1.0,,,1.0,prompts/sd21/c4_count_three_cfg7.5_seed42.png
+sd21,c4_count_three,counting,43,33.982295989990234,1.0,1.0,,,1.0,prompts/sd21/c4_count_three_cfg7.5_seed43.png
+sd21,c4_count_three,counting,44,36.63595199584961,1.0,0.0,,,0.0,prompts/sd21/c4_count_three_cfg7.5_seed44.png
+sd21,c4_count_three,counting,45,35.85806655883789,1.0,1.0,,,1.0,prompts/sd21/c4_count_three_cfg7.5_seed45.png
+sd21,c5_color_binding,attribute binding,42,27.185338973999023,0.0,,,0.0,0.0,prompts/sd21/c5_color_binding_cfg7.5_seed42.png
+sd21,c5_color_binding,attribute binding,43,30.25936508178711,1.0,,,0.0,0.0,prompts/sd21/c5_color_binding_cfg7.5_seed43.png
+sd21,c5_color_binding,attribute binding,44,28.961355209350586,0.0,,,0.0,0.0,prompts/sd21/c5_color_binding_cfg7.5_seed44.png
+sd21,c5_color_binding,attribute binding,45,26.880672454833984,0.0,,,0.0,0.0,prompts/sd21/c5_color_binding_cfg7.5_seed45.png
+sd21,c6_color_binding,attribute binding,42,29.454103469848633,0.0,,,0.0,0.0,prompts/sd21/c6_color_binding_cfg7.5_seed42.png
+sd21,c6_color_binding,attribute binding,43,29.853296279907227,0.0,,,0.0,0.0,prompts/sd21/c6_color_binding_cfg7.5_seed43.png
+sd21,c6_color_binding,attribute binding,44,33.858245849609375,1.0,,,1.0,1.0,prompts/sd21/c6_color_binding_cfg7.5_seed44.png
+sd21,c6_color_binding,attribute binding,45,30.248939514160156,0.0,,,0.0,0.0,prompts/sd21/c6_color_binding_cfg7.5_seed45.png
+sd21,c7_left_of,spatial,42,34.25270462036133,1.0,,0.0,,0.0,prompts/sd21/c7_left_of_cfg7.5_seed42.png
+sd21,c7_left_of,spatial,43,33.547096252441406,1.0,,0.0,,0.0,prompts/sd21/c7_left_of_cfg7.5_seed43.png
+sd21,c7_left_of,spatial,44,33.01709747314453,1.0,,0.0,,0.0,prompts/sd21/c7_left_of_cfg7.5_seed44.png
+sd21,c7_left_of,spatial,45,32.45393753051758,1.0,,0.0,,0.0,prompts/sd21/c7_left_of_cfg7.5_seed45.png
+sd21,c8_above,spatial,42,31.549781799316406,1.0,,1.0,1.0,1.0,prompts/sd21/c8_above_cfg7.5_seed42.png
+sd21,c8_above,spatial,43,31.757875442504883,1.0,,1.0,1.0,1.0,prompts/sd21/c8_above_cfg7.5_seed43.png
+sd21,c8_above,spatial,44,36.7817497253418,1.0,,1.0,1.0,1.0,prompts/sd21/c8_above_cfg7.5_seed44.png
+sd21,c8_above,spatial,45,29.33649444580078,1.0,,1.0,1.0,1.0,prompts/sd21/c8_above_cfg7.5_seed45.png

@@ -156,3 +156,31 @@ def build_subset(chosen: dict, images: dict, image_dir: Path, out_dir: Path,
         writer.writeheader()
         writer.writerows(rows)
     return rows
+
+
+def build_subset_from_manifest(manifest_path: Path, out_dir: Path, coco_dir: Path,
+                               split: str = "val2017", size: int = 512) -> list:
+    """Recreate the M1 subset images from the committed manifest.csv.
+
+    Used by M3 on Colab: downloads only the COCO image zip (no annotations needed),
+    preprocesses exactly the 2,000 listed images with M1's preprocess_image(), and
+    skips any image already in out_dir (e.g. cached on Google Drive).
+    """
+    with open(manifest_path, newline="") as f:
+        rows = list(csv.DictReader(f))
+    (out_dir / "images").mkdir(parents=True, exist_ok=True)
+    missing = [r for r in rows if not (out_dir / r["file"]).exists()]
+    if not missing:
+        print(f"All {len(rows)} subset images already in {out_dir / 'images'}")
+        return rows
+
+    coco_dir.mkdir(parents=True, exist_ok=True)
+    zip_path = coco_dir / f"{split}.zip"
+    if not zip_path.exists():
+        _download(COCO_URLS["images"].format(split=split), zip_path)
+    with zipfile.ZipFile(zip_path) as zf:
+        for r in tqdm(missing, desc="Preprocessing subset"):
+            with zf.open(f"{split}/{r['coco_file_name']}") as src:
+                preprocess_image(src, out_dir / r["file"], size)
+    print(f"Built {len(missing)} images -> {out_dir / 'images'}")
+    return rows

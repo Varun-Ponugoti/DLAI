@@ -35,17 +35,19 @@ generative/
 │       └── cleaning_report.json   # filter rules and drop counts (committed)
 ├── notebooks/                     # one notebook per milestone, run top to bottom
 │   ├── 01_baseline_inference.ipynb
-│   └── 02_conditional_generation.ipynb
+│   ├── 02_conditional_generation.ipynb
+│   └── 03_evaluation.ipynb
 ├── src/                           # reusable code imported by the notebooks
 │   ├── __init__.py
 │   ├── utils.py                   # device, paths, seeding, run logs, grids, gallery
 │   ├── dataset_prep.py            # COCO download, filtering, subset building
 │   ├── pipeline.py                # text encoder, UNet/VAE loading, denoising loop
 │   ├── schedulers.py              # noise schedules / samplers by name (PNDM, DDIM, DPM-Solver, ...)
-│   └── evaluate.py                # placeholder
+│   └── evaluate.py                # M3: FID/KID/IS, CLIPScore, R-precision, OWLv2 alignment checks
 ├── outputs/                       # committed results, one folder per milestone
 │   ├── milestone1_baseline/
-│   └── milestone2_conditioning/
+│   ├── milestone2_conditioning/
+│   └── milestone3_evaluation/     # tables/, figures/, results_summary.md
 └── reports/                       # milestone reports (M2: PDF + Markdown), presentation figures
 ```
 
@@ -58,6 +60,7 @@ notebook and on any machine.
 |---|---|---|
 | [`01_baseline_inference.ipynb`](https://colab.research.google.com/github/Varun-Ponugoti/DLAI/blob/main/generative/notebooks/01_baseline_inference.ipynb) | M1 | Environment check; downloads COCO `val2017` and builds the 2,000-pair subset; runs the CLIP text → embedding pipeline on the captions; 5 baseline prompt → image runs with `StableDiffusionPipeline` |
 | [`02_conditional_generation.ipynb`](https://colab.research.google.com/github/Varun-Ponugoti/DLAI/blob/main/generative/notebooks/02_conditional_generation.ipynb) | M2 | Hand-written denoising loop (CLIP + UNet + VAE + scheduler); baseline conditional generation; guidance scale and noise schedule sweeps |
+| [`03_evaluation.ipynb`](https://colab.research.google.com/github/Varun-Ponugoti/DLAI/blob/main/generative/notebooks/03_evaluation.ipynb) | M3 | FID / KID / IS and CLIPScore on the COCO subset; guidance and embedding sensitivity; SD 1.5 vs. SD 2.1; probe-prompt alignment checks |
 
 Run them in order. See [How to Run](#how-to-run) for what each step does and produces.
 
@@ -137,6 +140,46 @@ M2 does **not** need the COCO subset, so it runs without re-running M1. Step 3 o
 needs M1's baseline image (`outputs/milestone1_baseline/images/p1_simple_object.png`),
 which is committed to the repo.
 
+### 3. `03_evaluation.ipynb` — evaluation and analysis
+
+Needs a **T4 GPU** and **Google Drive**. Until the M3 code is on GitHub, upload `m3_code.zip` (the M3
+`src/`, `requirements.txt` and this notebook) to `MyDrive/DLAI_generative_M3/`; Step 0 unpacks it over the
+cloned repo. Open the notebook in Colab with File → Upload notebook. It rebuilds the COCO subset by itself from
+`manifest.csv`, so M1 does not have to be rerun. No model is fine-tuned.
+
+The 2,000 pairs are split in two: **split A** (1,000) gives the captions we generate from, **split B** (1,000) the
+real reference images for FID/KID (their captions are never used). Choose the size with `PROFILE` in Step 1.
+Images are made with DPM-Solver, 20 steps (≈ 3 s each on a T4):
+
+| `PROFILE` | SD 1.5 baseline | Each other experiment | Time |
+|---|---|---|---|
+| `"quick"` | 100 | 50 | ≈ 30 min, only checks that everything runs |
+| `"fast"` | 500 | 150 | ≈ 1.3 h |
+| **`"report"`** (default) | **1,000** | **250** | **≈ 2.3 h**, the M3 report numbers |
+
+| Step | What it does | Produces |
+|---|---|---|
+| 0 | Clones the repo, unpacks `m3_code.zip`, installs requirements, **mounts Google Drive** | `MyDrive/DLAI_generative_M3/` |
+| 2 | Downloads COCO `val2017` to the Colab disk and rebuilds exactly the 2,000 subset images (once; cached on Drive); splits A/B | `MyDrive/DLAI_generative_M3/coco_subset/` |
+| 3–4 | Generates one image per caption of split A for 7 experiments: SD 1.5 baseline, guidance s = 1, 3, 15, empty unconditional embedding, CLIP skip, SD 2.1 (resumable) | `MyDrive/DLAI_generative_M3/generated/` |
+| 5 | FID, KID and Inception Score against split B | `tables/quantitative.*` |
+| 5b | Sample-size study: FID vs. N, real-vs-real floor, FID∞, ranking stability (Kendall τ); image-count table | `tables/fid_sample_size.*`, `tables/ranking_*`, `tables/image_counts.*`, `figures/fid_vs_n.png`, `figures/ranking_stability.png` |
+| 6 | CLIPScore (ViT-B/32) and CLIP R-precision | `tables/clip_alignment.*`, `tables/results_all.*` |
+| 7–8 | Guidance trade-off, embedding and model comparison plots, side-by-side grid | `figures/*.png` |
+| 9 | 13 probe prompts × 4 seeds × 2 models, OWLv2 + CLIP checks, human rubric template | `tables/alignment_*`, `tables/human_rubric.csv`, `figures/alignment_*` |
+| 10 | Diversity across seeds vs. guidance | `figures/diversity_vs_guidance.png` |
+| 11 | `results_summary.md`, LaTeX numbers and tables for the report, backup to Drive, downloads `milestone3_results.zip` | `outputs/milestone3_evaluation/` (incl. `latex/`) |
+
+**If Colab disconnects:** every image and feature file is on Drive as soon as it is made. Reconnect, choose the
+T4 again and **Run all**: finished work is skipped. To score the human rubric, fill in
+`outputs/milestone3_evaluation/tables/human_rubric.csv` (download it, edit it in a spreadsheet, upload it back to
+the same path) and rerun the last cell of Step 9 and Step 11.
+
+**Report:** `reports/milestone3/IE7615_Group-10_Generative_Milestone-3_Report.tex` (same layout as M2). It reads its
+numbers, tables and figures from `outputs/milestone3_evaluation/`, so after unzipping `milestone3_results.zip` at
+`generative/`, build it with `xelatex` (twice) in `reports/milestone3/`. Red text marks the interpretation sentences
+to write once the results are in.
+
 ## Data
 
 The COCO images are **not** in the repo (they're gitignored); only `manifest.csv` and
@@ -202,5 +245,7 @@ Main observations (details in the report):
 
 ### Later milestones
 
-- [ ] **M3 — Evaluation & Analysis:** FID/IS, prompt-alignment, sensitivity study
+- [ ] **M3 — Evaluation & Analysis** (code done: `notebooks/03_evaluation.ipynb`, `src/evaluate.py`;
+  results and report pending): FID/KID/IS, CLIPScore, alignment checks, guidance and embedding sensitivity,
+  SD 1.5 vs. SD 2.1
 - [ ] **M4 — Final Report & Presentation:** 6–8 page report, gallery, demo

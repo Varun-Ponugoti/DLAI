@@ -1,0 +1,9 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+Setting & $N$ & FID$\downarrow$ & KID$\times$1000$\downarrow$ & IS$\uparrow$ & CLIPScore$\uparrow$ & R-prec.$\uparrow$ \\
+\midrule
+final layer + negative prompt (baseline) & 150 & 154.58 & 7.89 & 8.58 & 31.13 & 0.91 \\
+final layer + empty uncond & 150 & 158.41 & 6.21 & 8.97 & 31.13 & 0.93 \\
+penultimate layer (CLIP skip) + negative prompt & 150 & 151.37 & 8.65 & 8.66 & 30.49 & 0.92 \\
+\bottomrule
+\end{tabular}

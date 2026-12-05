@@ -1,0 +1,259 @@
+{
+  "profile": "fast",
+  "n_main": 500,
+  "n_sweep": 150,
+  "seed_rule": "42 + image_id",
+  "image_size": 512,
+  "sampler": "dpm",
+  "steps": 20,
+  "negative_prompt": "blurry, lowres, distorted, watermark, text",
+  "experiments": [
+    {
+      "name": "sd15_base",
+      "group": "main",
+      "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "guidance_scale": 7.5,
+      "negative_prompt": "blurry, lowres, distorted, watermark, text",
+      "clip_skip": 0,
+      "steps": 20,
+      "sampler": "dpm",
+      "n": 500
+    },
+    {
+      "name": "sd15_cfg1.0",
+      "group": "guidance",
+      "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "guidance_scale": 1.0,
+      "negative_prompt": "blurry, lowres, distorted, watermark, text",
+      "clip_skip": 0,
+      "steps": 20,
+      "sampler": "dpm",
+      "n": 150
+    },
+    {
+      "name": "sd15_cfg3.0",
+      "group": "guidance",
+      "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "guidance_scale": 3.0,
+      "negative_prompt": "blurry, lowres, distorted, watermark, text",
+      "clip_skip": 0,
+      "steps": 20,
+      "sampler": "dpm",
+      "n": 150
+    },
+    {
+      "name": "sd15_cfg15.0",
+      "group": "guidance",
+      "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "guidance_scale": 15.0,
+      "negative_prompt": "blurry, lowres, distorted, watermark, text",
+      "clip_skip": 0,
+      "steps": 20,
+      "sampler": "dpm",
+      "n": 150
+    },
+    {
+      "name": "sd15_uncond_empty",
+      "group": "embedding",
+      "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "guidance_scale": 7.5,
+      "negative_prompt": "",
+      "clip_skip": 0,
+      "steps": 20,
+      "sampler": "dpm",
+      "n": 150
+    },
+    {
+      "name": "sd15_clipskip1",
+      "group": "embedding",
+      "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "guidance_scale": 7.5,
+      "negative_prompt": "blurry, lowres, distorted, watermark, text",
+      "clip_skip": 1,
+      "steps": 20,
+      "sampler": "dpm",
+      "n": 150
+    },
+    {
+      "name": "sd21_base",
+      "group": "model",
+      "model_id": "sd2-community/stable-diffusion-2-1-base",
+      "guidance_scale": 7.5,
+      "negative_prompt": "blurry, lowres, distorted, watermark, text",
+      "clip_skip": 0,
+      "steps": 20,
+      "sampler": "dpm",
+      "n": 150
+    }
+  ],
+  "align_seeds": [
+    42,
+    43,
+    44,
+    45
+  ],
+  "align_prompts": [
+    {
+      "tag": "p1_simple_object",
+      "category": "single object",
+      "prompt": "a red apple on a wooden table",
+      "objects": [
+        "apple"
+      ],
+      "colors": {
+        "apple": "red"
+      }
+    },
+    {
+      "tag": "p2_multi_object",
+      "category": "multiple objects",
+      "prompt": "a cat and a dog sitting together on a park bench",
+      "objects": [
+        "cat",
+        "dog",
+        "bench"
+      ]
+    },
+    {
+      "tag": "p3_spatial",
+      "category": "spatial",
+      "prompt": "a blue cube to the left of a yellow sphere on a white floor",
+      "objects": [
+        "cube",
+        "sphere"
+      ],
+      "relation": [
+        "cube",
+        "left of",
+        "sphere"
+      ],
+      "colors": {
+        "cube": "blue",
+        "sphere": "yellow"
+      }
+    },
+    {
+      "tag": "p4_stylistic",
+      "category": "style",
+      "prompt": "a mountain lake at sunrise, in the style of a watercolor painting",
+      "objects": [
+        "mountain",
+        "lake"
+      ]
+    },
+    {
+      "tag": "p5_abstract",
+      "category": "abstract",
+      "prompt": "the feeling of nostalgia, surreal dreamlike digital art",
+      "objects": []
+    },
+    {
+      "tag": "c1_two_animals",
+      "category": "multiple objects",
+      "prompt": "a horse and a sheep standing in a green field",
+      "objects": [
+        "horse",
+        "sheep"
+      ]
+    },
+    {
+      "tag": "c2_three_objects",
+      "category": "multiple objects",
+      "prompt": "a laptop, a coffee cup and a book on a wooden desk",
+      "objects": [
+        "laptop",
+        "cup",
+        "book"
+      ]
+    },
+    {
+      "tag": "c3_count_two",
+      "category": "counting",
+      "prompt": "two dogs playing in the snow",
+      "objects": [
+        "dog"
+      ],
+      "counts": {
+        "dog": 2
+      }
+    },
+    {
+      "tag": "c4_count_three",
+      "category": "counting",
+      "prompt": "three oranges on a white plate",
+      "objects": [
+        "orange"
+      ],
+      "counts": {
+        "orange": 3
+      }
+    },
+    {
+      "tag": "c5_color_binding",
+      "category": "attribute binding",
+      "prompt": "a red car parked next to a blue bus",
+      "objects": [
+        "car",
+        "bus"
+      ],
+      "colors": {
+        "car": "red",
+        "bus": "blue"
+      }
+    },
+    {
+      "tag": "c6_color_binding",
+      "category": "attribute binding",
+      "prompt": "a yellow umbrella next to a green chair",
+      "objects": [
+        "umbrella",
+        "chair"
+      ],
+      "colors": {
+        "umbrella": "yellow",
+        "chair": "green"
+      }
+    },
+    {
+      "tag": "c7_left_of",
+      "category": "spatial",
+      "prompt": "a cat to the left of a potted plant",
+      "objects": [
+        "cat",
+        "potted plant"
+      ],
+      "relation": [
+        "cat",
+        "left of",
+        "potted plant"
+      ]
+    },
+    {
+      "tag": "c8_above",
+      "category": "spatial",
+      "prompt": "a bird flying above a red car",
+      "objects": [
+        "bird",
+        "car"
+      ],
+      "relation": [
+        "bird",
+        "above",
+        "car"
+      ],
+      "colors": {
+        "car": "red"
+      }
+    }
+  ],
+  "clip_judge": "openai/clip-vit-base-patch32",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "dtype": "torch.float16",
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "diffusers": "0.31.0",
+    "transformers": "4.46.3"
+  }
+}
