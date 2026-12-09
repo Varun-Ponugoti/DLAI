@@ -243,9 +243,29 @@ Main observations (details in the report):
 - Prompt alignment fails in the same way across settings: the cat + dog prompt gives cats only
   (a dog-like animal appears only at s = 10), and no setting produces the blue cube
 
-### Later milestones
+### M3 — Evaluation & Analysis complete
 
-- [ ] **M3 — Evaluation & Analysis** (code done: `notebooks/03_evaluation.ipynb`, `src/evaluate.py`;
-  results and report pending): FID/KID/IS, CLIPScore, alignment checks, guidance and embedding sensitivity,
-  SD 1.5 vs. SD 2.1
-- [ ] **M4 — Final Report & Presentation:** 6–8 page report, gallery, demo
+- [x] **Code:** `notebooks/03_evaluation.ipynb`, `src/evaluate.py`
+- [x] **Quantitative evaluation:** FID, KID, Inception Score (split A vs. split B), CLIPScore
+  (ViT-B/32) and CLIP R-precision, computed for SD 1.5 baseline, guidance s = 1/3/15, empty
+  unconditional embedding, CLIP skip, and SD 2.1 (`outputs/milestone3_evaluation/tables/`)
+- [x] **Sample-size study:** FID vs. N, real-vs-real floor, FID∞ extrapolation, Kendall-τ
+  ranking stability (`figures/fid_vs_n.png`, `figures/ranking_stability.png`)
+- [x] **Alignment checks:** 13 probe prompts × 4 seeds × 2 models (6 categories — single
+  object, multiple objects, spatial relation, style, counting, attribute/color binding),
+  scored with OWLv2 open-vocabulary detection + CLIP, human rubric template included
+  (`tables/alignment_*`, `tables/human_rubric.csv`, `figures/alignment_*`)
+- [x] **Backbone comparison:** SD 1.5 vs. SD 2.1 (text-encoder effect), guidance trade-off
+  and embedding/model comparison plots (`figures/*.png`)
+- [x] **Report:** `reports/milestone3/IE7615_Group-10_Generative_Milestone-3_Report.pdf`,
+  `outputs/milestone3_evaluation/results_summary.md`
+
+### M4 — Final Report & Presentation
+
+- [x] **Final report:** 6-page IEEE-format report synthesizing M1–M3, with an added Ethical
+  Considerations section, 7 figures and a quantitative results table (FID/KID/IS/CLIPScore)
+- [x] **Curated image gallery:** cover page plus 5 categories (reliable single-object/style
+  prompts, counting, multi-object binding, spatial relations, color/attribute binding) with
+  real generations and pass/fail labels from the M3 alignment checks
+- [ ] **Slide deck + demo:** in progress
+- [ ] **Final submission package:** code, results, report, slides/demo, this README
